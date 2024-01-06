@@ -78,9 +78,7 @@ This project provides a tool for predicting disease spread based on infection da
 
 1. Choose "Predict Disease Spread" from the activity selection.
 2. Select the weather period (March to June or August to November).
-3. Specify the number of epochs, batch size, and choose models (Ne
-
-ural Network, Convolutional Neural Network).
+3. Specify the number of epochs, and batch size, and choose models (Neural Network, Convolutional Neural Network).
 4. Train the selected models and evaluate their performance.
 
 ### Models
@@ -125,7 +123,7 @@ You can also visualize various metrics over epochs, including training and valid
 3. Open the provided URL in your web browser to interact with the simulation.
 
 Author
-Stefany Bam
+Stefany-bam
 
 License
 This project is licensed under the MIT License.
