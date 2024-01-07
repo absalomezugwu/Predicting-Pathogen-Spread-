@@ -36,11 +36,7 @@ select_activity = st.selectbox('What whould you like to do', ['- Selection Activ
 
 if select_activity == 'Simulate plant growth':
     
-    drive_link_weather = 'https://www.dropbox.com/scl/fi/7onhadq9s098ws2aa13wt/df_mean.csv?rlkey=24mleqhmlr6ut3hsjyqwl0jom&dl=0'
-    # Load weather data
-    df_weather = pd.read_csv(drive_link_weather)
-
-    st.dataframe(df_weather)
+    df_weather = pd.read_csv('df_mean.csv')
 
     def sigmoid(x, k=0.01, x0=0, max_target_leaves=40):
         """Calculates the sigmoid function for realistic plant growth from 0 to max_target_leaves.
@@ -1762,7 +1758,7 @@ if select_activity == 'Predict disease spread':
             early_stopping = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
 
             slider_value_epochs = st.slider('Please select number of epochs', 1, 100, 3)
-            slider_value_batch_size = st.select_slider('Please select batch size', options=['1000','512', '256', '128', '64', '32'])
+            slider_value_batch_size = st.select_slider('Please select batch size', options=['1024','512', '256', '128', '64', '32'])
 
             # Train each model0
             early_stop = EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True)
@@ -2235,7 +2231,7 @@ if select_activity == 'Predict disease spread':
             early_stopping = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
 
             slider_value_epochs_CNN = st.slider('Please select number of epochs for CNN', 1, 100, 3)
-            slider_value_batch_size_CNN = st.select_slider('Please select batch size for CNN', options=['1000', '512', '256', '128', '64', '32'])
+            slider_value_batch_size_CNN = st.select_slider('Please select batch size for CNN', options=['1024', '512', '256', '128', '64', '32'])
 
             # Train each model
             early_stop = EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True)
