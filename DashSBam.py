@@ -36,7 +36,7 @@ select_activity = st.selectbox('What whould you like to do', ['- Selection Activ
 
 if select_activity == 'Simulate plant growth':
     
-    df_weather = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/df_mean.csv?token=GHSAT0AAAAAACMO5NYPXNCSHLJQU6VCCNLQZM26YRQ')
+    df_weather = pd.read_csv('df_mean.csv')
 
     def sigmoid(x, k=0.01, x0=0, max_target_leaves=40):
         """Calculates the sigmoid function for realistic plant growth from 0 to max_target_leaves.
