@@ -924,7 +924,7 @@ if select_activity == 'Simulate disease spread':
     New_weather_data_August_November_part_2 = pd.read_csv('New_weather_data_August_November_second_half.csv')
     New_weather_data_August_November = pd.concat([New_weather_data_August_November_part_1, New_weather_data_August_November_part_2], ignore_index=True)
     New_weather_data_March_June_part_1 = pd.read_csv('New_weather_data_March_June_first_half.csv')
-    New_weather_data_March_June_part_2 = pd.read_csv('New_weather_data_March_June_second_half.csv)
+    New_weather_data_March_June_part_2 = pd.read_csv('New_weather_data_March_June_second_half.csv')
     New_weather_data_March_June = pd.concat([New_weather_data_March_June_part_1, New_weather_data_March_June_part_2], ignore_index=True)
     df_weather = pd.read_csv('df_mean.csv')
 
