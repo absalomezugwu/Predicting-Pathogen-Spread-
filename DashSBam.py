@@ -438,7 +438,7 @@ if select_activity == 'Simulate plant growth':
 
 if select_activity == 'Simulate weather variation':
     # Load weather data
-    df_weather = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/df_mean.csv?token=GHSAT0AAAAAACMO5NYPXNCSHLJQU6VCCNLQZM26YRQ')
+    df_weather = pd.read_csv('df_mean.csv')
 
     select_month = st.selectbox('Select weather period', ['- Month Selection -', 'March to June', 'August to November'])
 
@@ -920,13 +920,13 @@ if select_activity == 'Simulate weather variation':
 
 if select_activity == 'Simulate disease spread':
     # load data
-    New_weather_data_August_November_part_1 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/New_weather_data_August_November_first_half.csv?token=GHSAT0AAAAAACMO5NYOLPQDESSL5FX5EQUMZM266DA')
-    New_weather_data_August_November_part_2 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/New_weather_data_August_November_second_half.csv?token=GHSAT0AAAAAACMO5NYPVSKXDCMUJ2XZDFUYZM266RA')
+    New_weather_data_August_November_part_1 = pd.read_csv('New_weather_data_August_November_first_half.csv')
+    New_weather_data_August_November_part_2 = pd.read_csv('New_weather_data_August_November_second_half.csv')
     New_weather_data_August_November = pd.concat([New_weather_data_August_November_part_1, New_weather_data_August_November_part_2], ignore_index=True)
-    New_weather_data_March_June_part_1 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/New_weather_data_March_June_first_half.csv?token=GHSAT0AAAAAACMO5NYPL7DXVYS4QA2RE6JGZM27AHA')
-    New_weather_data_March_June_part_2 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/New_weather_data_March_June_second_half.csv?token=GHSAT0AAAAAACMO5NYPKLEUO3GMODSR4ZE4ZM27ARA')
+    New_weather_data_March_June_part_1 = pd.read_csv('New_weather_data_March_June_first_half.csv')
+    New_weather_data_March_June_part_2 = pd.read_csv('New_weather_data_March_June_second_half.csv)
     New_weather_data_March_June = pd.concat([New_weather_data_March_June_part_1, New_weather_data_March_June_part_2], ignore_index=True)
-    df_weather = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/df_mean.csv?token=GHSAT0AAAAAACMO5NYPXNCSHLJQU6VCCNLQZM26YRQ')
+    df_weather = pd.read_csv('df_mean.csv')
 
     def sigmoid(x, k=0.01, x0=0, max_target_leaves=40):
         """Calculates the sigmoid function for realistic plant growth from 0 to max_target_leaves.
@@ -1630,11 +1630,11 @@ if select_activity == 'Simulate disease spread':
                 st.plotly_chart(heatmap)
 
 if select_activity == 'Predict disease spread':
-    df_March_June_part_1 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/Infection_data_March_June_Update_first_half.csv?token=GHSAT0AAAAAACMO5NYOY6LCDBEVAKTSXSRCZM27CAA')
-    df_March_June_part_2 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/Infection_data_March_June_Update_second_half.csv?token=GHSAT0AAAAAACMO5NYOHDVRAOPU2UBGVDG2ZM27CBQ')
+    df_March_June_part_1 = pd.read_csv('Infection_data_March_June_Update_first_half.csv')
+    df_March_June_part_2 = pd.read_csv('Infection_data_March_June_Update_second_half.csv')
     df_March_June = pd.concat([df_March_June_part_1, df_March_June_part_2], ignore_index=True)
-    df_Auguset_November_part_1 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/Infection_data_Auguset_November_Update_first_half.csv?token=GHSAT0AAAAAACMO5NYP63BFBRLFZ24LGCS2ZM27DGQ')
-    df_Auguset_November_part_2 = pd.read_csv('https://raw.githubusercontent.com/Stefany-bam/Dashboard/main/Infection_data_Auguset_November_Update_second_half.csv?token=GHSAT0AAAAAACMO5NYPJ7IOQQLVBXYCZWL6ZM27DJA')
+    df_Auguset_November_part_1 = pd.read_csv('Infection_data_Auguset_November_Update_first_half.csv')
+    df_Auguset_November_part_2 = pd.read_csv('Infection_data_Auguset_November_Update_second_half.csv')
     df_Auguset_November = pd.concat([df_Auguset_November_part_1, df_Auguset_November_part_2], ignore_index=True)
 
     select_month = st.selectbox('Select weather period', ['- Month Selection -', 'March to June', 'August to November'])
