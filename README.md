@@ -123,8 +123,10 @@ You can also visualize various metrics over epochs, including training and valid
 3. Open the provided URL in your web browser to interact with the simulation.
 
 Author
+
 Stefany-bam
 
 License
-This project is licensed under the GPL-3.0 license.
+
+This project is licensed under the GPL-3.0 License.
 
