@@ -923,9 +923,13 @@ if select_activity == 'Simulate disease spread':
     New_weather_data_August_November_part_1 = pd.read_csv('New_weather_data_August_November_first_half.csv')
     New_weather_data_August_November_part_2 = pd.read_csv('New_weather_data_August_November_second_half.csv')
     New_weather_data_August_November = pd.concat([New_weather_data_August_November_part_1, New_weather_data_August_November_part_2], ignore_index=True)
+    New_weather_data_August_November['Date'] = New_weather_data_August_November['Date'].str.split().str[0]
+
     New_weather_data_March_June_part_1 = pd.read_csv('New_weather_data_March_June_first_half.csv')
     New_weather_data_March_June_part_2 = pd.read_csv('New_weather_data_March_June_second_half.csv')
     New_weather_data_March_June = pd.concat([New_weather_data_March_June_part_1, New_weather_data_March_June_part_2], ignore_index=True)
+    New_weather_data_March_June['Date'] = New_weather_data_March_June['Date'].str.split().str[0]
+    
     df_weather = pd.read_csv('df_mean.csv')
 
     def sigmoid(x, k=0.01, x0=0, max_target_leaves=40):
@@ -1630,12 +1634,17 @@ if select_activity == 'Simulate disease spread':
                 st.plotly_chart(heatmap)
 
 if select_activity == 'Predict disease spread':
-    df_March_June_part_1 = pd.read_csv('Infection_data_March_June_Update_first_half.csv')
-    df_March_June_part_2 = pd.read_csv('Infection_data_March_June_Update_second_half.csv')
-    df_March_June = pd.concat([df_March_June_part_1, df_March_June_part_2], ignore_index=True)
-    df_Auguset_November_part_1 = pd.read_csv('Infection_data_Auguset_November_Update_first_half.csv')
-    df_Auguset_November_part_2 = pd.read_csv('Infection_data_Auguset_November_Update_second_half.csv')
-    df_Auguset_November = pd.concat([df_Auguset_November_part_1, df_Auguset_November_part_2], ignore_index=True)
+    df_March_June_part_1 = pd.read_csv('Infection_data_March_June_Update_first.csv')
+    df_March_June_part_2 = pd.read_csv('Infection_data_March_June_Update_second.csv')
+    df_March_June_part_3 = pd.read_csv('Infection_data_March_June_Update_third.csv')
+    df_March_June = pd.concat([df_March_June_part_1, df_March_June_part_2, df_March_June_part_3], ignore_index=True)
+    df_March_June['Date'] = df_March_June['Date'].str.split().str[0]
+
+    df_Auguset_November_part_1 = pd.read_csv('Infection_data_Auguset_November_Update_first.csv')
+    df_Auguset_November_part_2 = pd.read_csv('Infection_data_Auguset_November_Update_second.csv')
+    df_Auguset_November_part_3 = pd.read_csv('Infection_data_Auguset_November_Update_third.csv')
+    df_Auguset_November = pd.concat([df_Auguset_November_part_1, df_Auguset_November_part_2, df_Auguset_November_part_3], ignore_index=True)
+    df_Auguset_November['Date'] = df_Auguset_November['Date'].str.split().str[0]
 
     select_month = st.selectbox('Select weather period', ['- Month Selection -', 'March to June', 'August to November'])
 
